@@ -21,3 +21,26 @@ Latest completed Action: success at 2026-11-08T19:43:52Z; release evidence: Heal
 - Source run: `42515057622` (attempt 1)
 - Dedupe key: `re8ch/identity-gitops:42515057622:1`
 
+## 2026-11-08T20:23:25+00:00 · re8ch/identity-gitops
+
+<!-- reconcile:re8ch/identity-gitops:7b59ef70-d962-11f1-9c2e-49846e32829d:42131159692 -->
+
+Latest completed Action: success at 2026-11-05T23:54:54Z; release evidence: Healthy. Evidence: https://github.com/re8ch/identity-gitops/actions/runs/42131159692. Inspection: https://github.com/re8ch/service-backend/actions/runs/42519772341.
+- identity-access-domain-auth sha256:8cd7eec00f517ce0324bf81b1a9b85e802359c3fc24fbf697d8149aee1b6c624 aligned health=receipt readback
+- identity-access-domain-opensandbox-system sha256:aaba9549c0ae8fa9a05320a46b60f950ee0431134359c1c58c0a324ee9952e0b aligned health=receipt readback
+- identity-access-domain-re8ch-secretary sha256:d10e741a3ac09f5636eb614d6456d5b280ca68687dc2932a67ba4ef920228d41 aligned health=receipt readback
+- identity-access-domain-re8ch-ledger sha256:07f4c6c26d46b6b8df6763022919bcf73adc873cd8afaf8e63ff1e4b76262493 aligned health=receipt readback
+- identity-access-domain-supabase-identity sha256:0d42061e9285bb366ce9e6405e60056d3d1f6c324800ac2ffd278903ecb88172 aligned health=receipt readback
+- identity-access-domain-payments sha256:79dcb4ba117ef4d9436e843fc563306cda3050e74634f2c144eab034efcfa786 aligned health=receipt readback
+- identity-access-domain-tenant-infrastructure sha256:32ed8e81e362ad31da5ec90675e50a360d952a3c962601696ef0ec3397da5767 aligned health=receipt readback
+- identity-access-domain-supabase-pg-re8ch sha256:b5266a08df7f17a9ab780dc6b98eb862953a7fa2175e65c6bab09424042b7603 aligned health=receipt readback
+
+- Source: `re8ch/identity-gitops`
+- State: `Healthy`
+- Action: `Observe Only`
+- Revision: `da1bed0f0de082f9121c893bddd08015adbcf638`
+- Source run: `42131159692` (attempt 1)
+- Dedupe key: `re8ch/identity-gitops:7b59ef70-d962-11f1-9c2e-49846e32829d:42131159692`
+- Release: `435781504`
+- Kubernetes receipt: `gitops-events/release-7b59ef70-d962-11f1-9c2e-49846e32829d`
+
