@@ -44,3 +44,16 @@ Latest completed Action: success at 2026-11-05T23:54:54Z; release evidence: Heal
 - Release: `435781504`
 - Kubernetes receipt: `gitops-events/release-7b59ef70-d962-11f1-9c2e-49846e32829d`
 
+## 2026-11-09T21:03:52+00:00 · re8ch/identity-gitops
+
+<!-- reconcile:re8ch/identity-gitops:42655764125:1 -->
+
+Latest completed Action: failure at 2026-11-09T16:32:59Z; release readback unavailable. Evidence: https://github.com/re8ch/identity-gitops/actions/runs/42655764125. Inspection: https://github.com/re8ch/service-backend/actions/runs/42698643164.
+
+- Source: `re8ch/identity-gitops`
+- State: `Failed`
+- Action: `Observe Only`
+- Revision: `3483f1219ee1f21c4ec47ba1037c67ee8d69b25d`
+- Source run: `42655764125` (attempt 1)
+- Dedupe key: `re8ch/identity-gitops:42655764125:1`
+
