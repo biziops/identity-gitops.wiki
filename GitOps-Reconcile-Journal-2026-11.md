@@ -109,3 +109,16 @@ Latest completed Action: failure at 2026-11-13T14:41:12Z; release readback unava
 - Source run: `43444997071` (attempt 1)
 - Dedupe key: `re8ch/identity-gitops:43444997071:1`
 
+## 2026-11-14T14:30:52+00:00 · re8ch/identity-gitops
+
+<!-- reconcile:re8ch/identity-gitops:43600723887:1 -->
+
+Latest completed Action: failure at 2026-11-14T13:38:38Z; release readback unavailable. Evidence: https://github.com/re8ch/identity-gitops/actions/runs/43600723887. Inspection: https://github.com/re8ch/service-backend/actions/runs/43605101081.
+
+- Source: `re8ch/identity-gitops`
+- State: `Failed`
+- Action: `Observe Only`
+- Revision: `74f50331e53d3bea6cff84ffa4c96b5667bb4fcd`
+- Source run: `43600723887` (attempt 1)
+- Dedupe key: `re8ch/identity-gitops:43600723887:1`
+
