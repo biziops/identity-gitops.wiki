@@ -32,3 +32,22 @@ Latest completed Action: failure at 2026-12-02T03:09:40Z; release evidence: Fail
 - Source run: `46798326678` (attempt 1)
 - Dedupe key: `re8ch/identity-gitops:46798326678:1`
 
+## 2026-12-03T11:48:30+00:00 · re8ch/identity-gitops
+
+<!-- reconcile:re8ch/identity-gitops:47059886054:1 -->
+
+Latest completed Action: failure at 2026-12-03T07:58:29Z; release evidence: Failed. Evidence: https://github.com/re8ch/identity-gitops/actions/runs/47059886054. Inspection: https://github.com/re8ch/service-backend/actions/runs/47099144555.
+- identity-access-domain-re8ch-secretary sha256:d10e741a3ac09f5636eb614d6456d5b280ca68687dc2932a67ba4ef920228d41 applied health=healthy
+- identity-access-domain-auth sha256:8cd7eec00f517ce0324bf81b1a9b85e802359c3fc24fbf697d8149aee1b6c624 applied health=healthy
+- identity-access-domain-re8ch-ledger sha256:07f4c6c26d46b6b8df6763022919bcf73adc873cd8afaf8e63ff1e4b76262493 applied health=healthy
+- identity-access-domain-egress-fabric sha256:85788f9bf3cb97b9dfd02a2e5be5cb29f05f65efe019765aba7fd0ad9e4f2ccf applied health=degraded
+- identity-access-domain-tenant-infrastructure sha256:32ed8e81e362ad31da5ec90675e50a360d952a3c962601696ef0ec3397da5767 applied health=healthy
+- identity-access-domain-opensandbox-system sha256:aaba9549c0ae8fa9a05320a46b60f950ee0431134359c1c58c0a324ee9952e0b applied health=healthy
+
+- Source: `re8ch/identity-gitops`
+- State: `Failed`
+- Action: `Reconcile`
+- Revision: `d8fced5569384e137a6a3801c0df42b0a0d77f32`
+- Source run: `47059886054` (attempt 1)
+- Dedupe key: `re8ch/identity-gitops:47059886054:1`
+
