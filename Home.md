@@ -1,11 +1,21 @@
-# identity-gitops GitOps Wiki
+# biziops · Identity GitOps
 
-This Wiki curates repository-specific GitOps history and operational context.
+[English](https://biziops.github.io/identity-gitops/) · [简体中文](https://biziops.github.io/identity-gitops/zh-CN/) · [Try the API](https://biziops.github.io/identity-gitops/api/)
 
-- Routine successful reconciles are recorded in monthly journal pages.
-- Delivery work and failures use Issues linked to the Project.
-- Reusable investigations and design decisions use [Discussions](https://github.com/re8ch/identity-gitops/discussions).
-- Raw telemetry and high-volume Kubernetes output remain in observability systems.
-- Git stores reviewed desired state; Kubernetes provides runtime evidence.
+## Project data · 项目数据
 
-Start with [the runtime-context Discussion](https://github.com/re8ch/identity-gitops/discussions/78) and parent Feature [#76](https://github.com/re8ch/identity-gitops/issues/76).
+| Product | Contract check | Public definition |
+|---|---|---|
+| PG Identity | [Identity](https://github.com/biziops/identity-gitops/actions/workflows/hotcheck-identity.yml) | [Session](https://biziops.github.io/identity-gitops/api/contracts/identity-session.json) |
+| PG Billing | [Billing](https://github.com/biziops/identity-gitops/actions/workflows/hotcheck-billing.yml) | [Credits](https://biziops.github.io/identity-gitops/api/contracts/bifurcate-credit-ledger.json) |
+| Bifurcate | [Metering](https://github.com/biziops/identity-gitops/blob/main/hotcheck/bifurcate.arazzo.yaml) | [API inventory](https://biziops.github.io/identity-gitops/api/contracts.json) |
+
+## Delivery · 交付记录
+
+* [Versions and bundle digests](https://github.com/biziops/identity-gitops/releases) · [Attestations](https://github.com/biziops/identity-gitops/attestations)
+* [Installation](https://github.com/biziops/identity-gitops/actions/workflows/static-release.yml) · [Read-only observations](https://github.com/biziops/identity-gitops/actions/workflows/identity-access-reconcile.yml) · [Operating guide](https://github.com/biziops/identity-gitops/blob/main/docs/RELEASE.md)
+* [Community](https://github.com/biziops/identity-gitops/discussions) · [Report an issue](https://github.com/biziops/identity-gitops/issues)
+
+Status checks can detect drift without repairing it. Use the corresponding service's latest observation. A successful dispatch alone says nothing about application health. Historical journals are archival.
+
+巡检只读取状态。查看各服务的最近一次独立结果，历史月报仅供追溯。公开讨论请只提供版本、预期行为和脱敏后的重现步骤。客户账本、身份信息、网络配置及原始凭据均保留在客户侧。
