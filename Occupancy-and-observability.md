@@ -29,3 +29,9 @@ Use the [customer guide](https://github.com/biziops/identity-gitops/tree/main/op
 * For remote monitoring, use a local vmagent or OpenTelemetry Collector with authenticated outbound delivery. Do not expose unauthenticated endpoints publicly.
 
 客户端可分别选用 VictoriaMetrics 或 OpenTelemetry。请保留本地访问边界，通过认证加密转发，避免多个采集器向同一目的重复上报。队列深度和验收状态不是计费量。
+
+## Release verification · 发布核验
+
+Use the [collector release](https://github.com/biziops/bifurcate/releases/tag/v0.4.4), [observability bundle](https://github.com/biziops/identity-gitops/releases/tag/observability-ai-v1.0.2) and [payment intake](https://github.com/biziops/identity-gitops/releases/tag/payments-v1.0.2) together. Keep a ready API replica during a cold image pull. Check the active image digest and completed rollout before repeating independent observation and HOT CHECK. A healthy previous replica can satisfy an availability probe.
+
+新版本切换时保留就绪副本。确认新镜像摘要和滚动更新完成，再做独立巡检与 HOT CHECK。使用[只读核验脚本](https://github.com/biziops/identity-gitops/blob/main/operations/occupancy/audit.py)的 `--after` 模式比对事件 ID、原始内容与扣款记录。分别检查两个队列。历史接收端已确认的记录留在原处，重叠区间单独复核，不自动转账或补扣。
