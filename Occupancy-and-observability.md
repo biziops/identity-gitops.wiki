@@ -32,6 +32,10 @@ Use the [customer guide](https://github.com/biziops/identity-gitops/tree/main/op
 
 ## Release verification · 发布核验
 
-Use the [collector release](https://github.com/biziops/bifurcate/releases/tag/v0.4.4), [observability bundle](https://github.com/biziops/identity-gitops/releases/tag/observability-ai-v1.0.2) and [payment intake](https://github.com/biziops/identity-gitops/releases/tag/payments-v1.0.2) together. Keep a ready API replica during a cold image pull. Check the active image digest and completed rollout before repeating independent observation and HOT CHECK. A healthy previous replica can satisfy an availability probe.
+Use the [collector release](https://github.com/biziops/bifurcate/releases/tag/v0.4.4), [observability bundle](https://github.com/biziops/identity-gitops/releases/tag/observability-ai-v1.0.3) and [payment intake](https://github.com/biziops/identity-gitops/releases/tag/payments-v1.0.2) together. Keep a ready API replica during a cold image pull. Check the active image digest and completed rollout before repeating independent observation and HOT CHECK. A healthy previous replica can satisfy an availability probe.
 
 新版本切换时保留就绪副本。确认新镜像摘要和滚动更新完成，再做独立巡检与 HOT CHECK。使用[只读核验脚本](https://github.com/biziops/identity-gitops/blob/main/operations/occupancy/audit.py)的 `--after` 模式比对事件 ID、原始内容与扣款记录。分别检查两个队列。历史接收端已确认的记录留在原处，重叠区间单独复核，不自动转账或补扣。
+
+The [cutover import](https://github.com/biziops/identity-gitops/blob/main/operations/occupancy/cutover-re8ch.sql) retains only the prior confirmed end time per matching stream. The reconciliation view also marks intervals overlapping that boundary for review. Collector replay is capped at 1,000 events per cycle on this deployment. Check the live queue alongside exported gauges, which refresh at cycle boundaries.
+
+切换时仅保留同一客户、资源和计量项的旧流截止时间。跨边界重叠和新流内部重叠统一标记为 `overlap_review`。本次部署每轮最多加载 1,000 条占用记录。指标按轮次刷新，核验时同时查看持久队列和数据库回执。
