@@ -39,3 +39,5 @@ Use the [collector release](https://github.com/biziops/bifurcate/releases/tag/v0
 The [cutover import](https://github.com/biziops/identity-gitops/blob/main/operations/occupancy/cutover-re8ch.sql) retains only the prior confirmed end time per matching stream. The reconciliation view also marks intervals overlapping that boundary for review. Collector replay is capped at 1,000 events per cycle on this deployment. Check the live queue alongside exported gauges, which refresh at cycle boundaries.
 
 切换时仅保留同一客户、资源和计量项的旧流截止时间。跨边界重叠和新流内部重叠统一标记为 `overlap_review`。本次部署每轮最多加载 1,000 条占用记录。指标按轮次刷新，核验时同时查看持久队列和数据库回执。
+
+Use [service pricing and cost attribution](Service-pricing) for the effective interval view and application subscription flow.
