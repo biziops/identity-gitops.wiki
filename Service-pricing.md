@@ -35,3 +35,11 @@ The immutable model ID identifies this offer. A model creates an available quota
 Operator snapshots use customer-confirmed annual costs, weights and live allocatable CPU and RAM. Included nodes are excluded from additional cost. Pending or unlisted nodes can receive separate median-based estimates. Snapshots are hourly projections taken on demand. They do not authorize historical debits.
 
 使用 effective_occupancy 查询去重结果。采集器切换时保留先确认的区间，仅对剩余时段按原始采样值积分。保留原始记录以供审计，不把申请量和实际消耗相加。估算与合同金额分列，设备成本不直接兑换为用户 Credit。
+
+## Read the live book · 在线查看账本
+
+* [Personal register / 个人账本](https://catalog.re8ch.com/#book) — choose a Credit unit and switch between available and reserved balances. A reserve transfers value between the two registers. Match both legs by transaction ID. Actual spend from escrow appears under reserved. The web read model returns the most recent 3,000 personal splits across units with full running balances and total count.
+* [Organization services / 组织服务](https://catalog.re8ch.com/#services) — choose a membership to inspect its published software, platform services and active public application tariffs. The selector is local to this page. It does not change the active organization used for purchases or management. Each currency has its own totals. Unsettled services remain visible.
+* [Account definition / 会计科目](https://github.com/biziops/account-books/blob/41a1ffe5309befb611c29ef64b7fe7992329721c/books/bifurcate-software/book.json) — 4110 records gross usage revenue and 4910 reversals. Net receipts deduct refunds and retained platform fees. No invented expense allocations or conversion rates.
+
+页面从经授权的 Catalog 读取当前账本快照，打开时和手动刷新时查询，前台约每 30 秒自动更新。可用与预留账户分别显示，每次预留对应两条划转分录。个人页面展示最近 3,000 条分录和累计余额。组织按币种分列，净入账不含尚未归属到服务的基础设施支出，不代表利润。界面切换组织不会改动 User Hub 全局身份。退出会清除本页会话。
