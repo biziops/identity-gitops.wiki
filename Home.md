@@ -19,3 +19,5 @@
 Status checks can detect drift without repairing it. Use the corresponding service's latest observation. A successful dispatch alone says nothing about application health. Historical journals are archival.
 
 巡检只读取状态。查看各服务的最近一次独立结果，历史月报仅供追溯。公开讨论请只提供版本、预期行为和脱敏后的重现步骤。客户账本、身份信息、网络配置及原始凭据均保留在客户侧。
+
+[Occupancy reconciliation and private monitoring · 用量对账及观测](Occupancy-and-observability)
