@@ -38,8 +38,16 @@ Operator snapshots use customer-confirmed annual costs, weights and live allocat
 
 ## Read the live book · 在线查看账本
 
-* [Personal register / 个人账本](https://catalog.re8ch.com/#book) — choose a Credit unit and switch between available and reserved balances. A reserve transfers value between the two registers. Match both legs by transaction ID. Actual spend from escrow appears under reserved. The web read model returns the most recent 3,000 personal splits across units with full running balances and total count.
+* [Personal register / 个人账本](https://catalog.re8ch.com/#book) — choose a Credit unit and switch between available and reserved balances. A reserve transfers value between the two registers. Match both legs by transaction ID. Actual spend from escrow appears under reserved. Browse the entire selected register via 20-split cursor pages with running balances and total count.
 * [Organization services / 组织服务](https://catalog.re8ch.com/#services) — choose a membership to inspect its published software, platform services and active public application tariffs. The selector is local to this page. It does not change the active organization used for purchases or management. Each currency has its own totals. Unsettled services remain visible.
 * [Account definition / 会计科目](https://github.com/biziops/account-books/blob/41a1ffe5309befb611c29ef64b7fe7992329721c/books/bifurcate-software/book.json) — 4110 records gross usage revenue and 4910 reversals. Net receipts deduct refunds and retained platform fees. No invented expense allocations or conversion rates.
 
-页面从经授权的 Catalog 读取当前账本快照，打开时和手动刷新时查询，前台约每 30 秒自动更新。可用与预留账户分别显示，每次预留对应两条划转分录。个人页面展示最近 3,000 条分录和累计余额。组织按币种分列，净入账不含尚未归属到服务的基础设施支出，不代表利润。界面切换组织不会改动 User Hub 全局身份。退出会清除本页会话。
+页面从经授权的 Catalog 读取当前账本快照，打开时和手动刷新时查询，前台约每 30 秒自动更新。可用与预留账户分别显示，每次预留对应两条划转分录。个人页面按账户每页查询 20 条分录，可追溯完整历史。组织按币种分列，净入账不含尚未归属到服务的基础设施支出，不代表利润。界面切换组织不会改动 User Hub 全局身份。退出会清除本页会话。
+
+### Operating statements / 经营报表
+
+Select an organization and a closed reporting window. The [account-books calculator](https://github.com/biziops/account-books/blob/main/tools/statements.py) defines the book-level reports. Catalog scopes them to the records available to the member.
+
+* 损益按期初 Credit 购入价折算已结算收入，扣除退款、平台费及可归集的设备、网络、存储成本。固定线路按 Pod 发送量分摊，包含内网。存储后端成本按对象池占用与卷申请量分配。缺价时只列暂估，未归集不等于零。分摊不会触发扣款。
+* 资产负债表显示组织 Credit 子账。期初加本期变动等于期末可用与预留合计。企业其他资产和负债不在该子账内。
+* 现金流量表仅列资金池凭证，按原币最小单位列示。内部额度划转不计现金。成本窗口由运营方导入，页面刷新不会生成新窗口。
