@@ -25,3 +25,5 @@ Status checks can detect drift without repairing it. Use the corresponding servi
 [Service pricing · 应用定价与成本核算](Service-pricing)
 
 [Public identity and tool HOT CHECK · 公网身份与工具验收](Public-identity-and-tool-HOT-CHECK)
+
+- [[Catalog OpenAPI 服务发布与调用|Catalog-OpenAPI]]
